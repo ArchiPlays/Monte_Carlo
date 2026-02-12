@@ -6,7 +6,7 @@ import mc_pricing
 import black_scholes
 
 BASELINE_CONFIG = {
-    "S0": 1702,    
+    "S_0": 1702,    
     "K": 1871,
     "T": 0.213,
     "r": 0.05,
@@ -17,8 +17,6 @@ def convergence_experiment():
     N = np.arange(100, 20001, 100)
 
     mc_prices = []
-
-    df = pd.read_csv('input_data.csv')
 
     for n in N:
         config = BASELINE_CONFIG.copy()
@@ -110,7 +108,7 @@ def variance_reduction_experiment():
     market_price = black_scholes.black_scholes_call_price(**config)
     
     results.append({
-        "S0": config["S0"],
+        "S_0": config["S_0"],
         "K": config["K"],
         "T": config["T"],
         "r": config["r"],
@@ -129,7 +127,7 @@ def variance_reduction_experiment():
     
     # Summarise in print
     for _, row in results_df.iterrows():
-        print(f"S0: {row['S0']}, K: {row['K']}, T: {row['T']}, r: {row['r']}, sigma: {row['sigma']:.6f}")
+        print(f"S_0: {row['S_0']}, K: {row['K']}, T: {row['T']}, r: {row['r']}, sigma: {row['sigma']:.6f}")
         print(f"Market Price: {row['market_price']:.4f}")
         print(f"Standard MC: Mean = {row['mean_std']:.4f}, Variance = {row['var_std']:.6f}")
         print(f"Antithetic Variates MC: Mean = {row['mean_ant']:.4f}, Variance = {row['var_ant']:.6f}")
